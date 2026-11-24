@@ -3,7 +3,7 @@ package br.edu.infnet.app;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class Pedido {
+public abstract class Pedido {
     private String codigo;
     private String cliente;
     private int quantidade;
@@ -54,6 +54,10 @@ public class Pedido {
         return totalPedidos;
     }
 
+    public double getValor() {
+        return valor;
+    } 
+
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
@@ -84,6 +88,10 @@ public class Pedido {
     }
 
     public void imprimir() {
-        System.out.println("{" + prioridade + "}" + "["+ dataCriacao + "] "+ codigo + " | " + cliente + " | " + quantidade + " | R$ " + valor + " | " + endereco);
+        System.out.println("{" + prioridade + "}" + "["+ dataCriacao + "] "+ codigo + " | " + cliente + " | " + quantidade + " | R$ " + valor + " | " + endereco + " | Custo Total: R$" + calcularCustoTotal());
+    }
+
+    public double calcularCustoTotal() {
+        return valor;
     }
 }
