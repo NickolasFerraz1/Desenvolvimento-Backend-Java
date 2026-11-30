@@ -35,9 +35,20 @@ public class PedidoExpresso extends Pedido {
     //Se você chamar o método calcularCustoTotal() de um objeto do tipo PedidoExpresso, ele vai executar esse método sobrescrito, que inclui a taxa de urgência no cálculo do custo total. 
     //Se você chamar o mesmo método de um objeto do tipo Pedido, ele vai executar o método da classe mãe, que não inclui a taxa de urgência.
     //O método da filha tem prioridade sobre o método da mãe (se for chamado de um objeto da filha), ou seja, ele sobrescreve o método da mãe. Isso é um exemplo de polimorfismo em Java.
-    @Override
+
+    @Override 
     public double calcularCustoTotal() {
 
         return getValor() + taxaUrgencia;
+    }
+
+    @Override
+    public String obterStatusAtual() {
+        return "Pedido Expresso - Em andamento";
+    }
+
+    @Override
+    public void emitir() {
+        System.out.println("Pedido expresso: " + this.getCodigo());
     }
 }

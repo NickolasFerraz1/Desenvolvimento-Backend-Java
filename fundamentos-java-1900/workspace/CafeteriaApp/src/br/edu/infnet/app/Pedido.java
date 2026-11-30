@@ -3,7 +3,7 @@ package br.edu.infnet.app;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public abstract class Pedido {
+public abstract class Pedido implements Rastreavel {
     private String codigo;
     private String cliente;
     private int quantidade;
@@ -91,7 +91,6 @@ public abstract class Pedido {
         System.out.println("{" + prioridade + "}" + "["+ dataCriacao + "] "+ codigo + " | " + cliente + " | " + quantidade + " | R$ " + valor + " | " + endereco + " | Custo Total: R$" + calcularCustoTotal());
     }
 
-    public double calcularCustoTotal() {
-        return valor;
-    }
+    public abstract double calcularCustoTotal();
+
 }
