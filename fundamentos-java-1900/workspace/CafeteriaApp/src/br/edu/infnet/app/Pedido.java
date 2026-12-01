@@ -93,4 +93,18 @@ public abstract class Pedido implements Rastreavel {
 
     public abstract double calcularCustoTotal();
 
+    public void processar() throws PedidoNaoProcessadoException {
+
+        // Analisar o Valor: se o valor do pedido for menor ou igual a zero, lançar um erro
+        if(this.valor <= 0){
+            throw new PedidoNaoProcessadoException("O Pedido " + this.codigo + " não pode ser processado, pois o valor é inválido.");
+        }
+        // Analisar o Endereço: se o endereço for nulo, lançar um erro
+        if(this.endereco == null){
+            throw new PedidoNaoProcessadoException("O Pedido " + this.codigo + " não pode ser processado, pois o endereço é inválido.");
+            
+        }
+        System.out.println("Processando pedido " + this.codigo + "...");
+    }
+
 }
