@@ -52,7 +52,7 @@ public class MapTeste {
         
         alunoPorRegiao.remove("Juiz de Fora"); // remove - Remove um valor associado a uma chave
 
-        System.out.println("Quem mora em Juiz de Fora? " + alunoPorRegiao.get("Juiz de Fora"));
+        System.out.println("Quem mora em Juiz de Fora? " + alunoPorRegiao.getOrDefault("Juiz de Fora", "Não encontrado"));
         
         tamanho = alunoPorRegiao.size(); // size - Retorna a quantidade de elementos no Map
         System.out.println();
@@ -74,6 +74,13 @@ public class MapTeste {
 
         for(String regiao : alunoPorRegiao.keySet()) { // keySet - Retorna um Set com todas as chaves do Map
             System.out.println(regiao + " - " + alunoPorRegiao.get(regiao)); // get - Recupera um valor associado a uma chave
+
+        }
+
+        System.out.println();
+        System.out.println("CIDADES X ALUNOS");
+        for(Map.Entry<String, String> item : alunoPorRegiao.entrySet()) { // entrySet - Retorna um Set com todas as entradas do Map
+            System.out.println(item.getKey() + " - " + item.getValue()); // getKey - Retorna a chave da entrada, getValue - Retorna o valor da entrada
 
         }
     }

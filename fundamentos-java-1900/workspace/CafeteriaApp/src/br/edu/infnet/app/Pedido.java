@@ -58,6 +58,14 @@ public abstract class Pedido implements Rastreavel {
         return valor;
     } 
 
+    public Prioridade getPrioridade() {
+        return prioridade;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
